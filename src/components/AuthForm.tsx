@@ -12,22 +12,6 @@ export function AuthForm() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSocial = async (provider: 'google' | 'facebook') => {
-    setError('');
-    setLoading(true);
-    try {
-      const { error } = await signIn.social({
-        provider,
-        callbackURL: window.location.origin,
-        errorCallbackURL: window.location.origin,
-      });
-      if (error) setError(error.message ?? `${provider} sign in failed`);
-    } catch {
-      setError('Something went wrong');
-      setLoading(false);
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -69,29 +53,6 @@ export function AuthForm() {
         >
           Sign up
         </button>
-      </div>
-
-      <div className="auth-social">
-        <button
-          type="button"
-          className="auth-social-btn google"
-          onClick={() => handleSocial('google')}
-          disabled={loading}
-        >
-          Continue with Google
-        </button>
-        <button
-          type="button"
-          className="auth-social-btn facebook"
-          onClick={() => handleSocial('facebook')}
-          disabled={loading}
-        >
-          Continue with Facebook
-        </button>
-      </div>
-
-      <div className="auth-divider">
-        <span>or</span>
       </div>
 
       <form onSubmit={handleSubmit}>
